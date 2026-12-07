@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore HMS — Smart Hospital Management &amp; Patient Medical Records System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Global Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay d-none">
+    <div class="bg-white p-4 rounded-4 shadow text-center">
+        <div class="spinner-border text-primary mb-2" role="status"></div>
+        <div class="small fw-semibold text-secondary">Processing request...</div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index: 2100;"></div>
+
+<!-- ==================== 1. LOGIN VIEW ==================== -->
+<div id="loginView" class="login-wrapper">
+    <div class="login-card">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="brand-badge">
+                <i class="bi bi-hospital-fill"></i>
+            </div>
+            <div>
+                <h4 class="fw-bold mb-0">MedCore HMS</h4>
+                <div class="small text-muted">Smart Hospital DBMS &amp; AI Analytics</div>
+            </div>
+        </div>
+
+        <form id="loginForm">
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="loginUsername" placeholder="Enter username" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required>
+                    <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to System
+            </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top">
+            <div class="small fw-semibold text-muted mb-2">Quick Demo Credentials (Click to fill):</div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary quick-login-btn" data-u="admin" data-p="admin123">
+                    <i class="bi bi-shield-lock me-1"></i>Admin
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-success quick-login-btn" data-u="dr.amit" data-p="doctor123">
+                    <i class="bi bi-heart-pulse me-1"></i>Doctor
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-info quick-login-btn" data-u="receptionist" data-p="recep123">
+                    <i class="bi bi-person-badge me-1"></i>Receptionist
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== AUTHENTICATED APP SHELL ==================== -->
+<div id="appShell" class="app-shell d-none">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-badge" style="width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px;">
+                <i class="bi bi-hospital-fill"></i>
+            </div>
+            <div>
+                <div class="fw-bold lh-sm">MedCore HMS</div>
+                <div class="text-secondary" style="font-size: 0.72rem;">Smart DBMS 2026</div>
+            </div>
+            <button class="btn btn-sm text-light ms-auto d-lg-none" id="closeSidebarBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="sidebar-section-label">Overview</div>
+            <button class="nav-item-link active" data-page="dashboard">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </button>
+
+            <div class="sidebar-section-label">Patient Care</div>
+            <button class="nav-item-link" data-page="patients">
+                <i class="bi bi-people"></i><span>Patients</span>
+            </button>
+            <button class="nav-item-link" data-page="add-patient" data-roles="ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_DOCTOR">
+                <i class="bi bi-person-plus"></i><span>Add / Edit Patient</span>
+            </button>
+            <button class="nav-item-link" data-page="appointments">
+                <i class="bi bi-calendar2-check"></i><span>Appointments</span>
+            </button>
+            <button class="nav-item-link" data-page="medical-records">
+                <i class="bi bi-file-earmark-medical"></i><span>Medical Records</span>
+            </button>
+            <button class="nav-item-link" data-page="prescriptions">
+                <i class="bi bi-capsule"></i><span>Prescriptions</span>
+            </button>
+
+            <div class="sidebar-section-label">Hospital Staff</div>
+            <button class="nav-item-link" data-page="doctors">
+                <i class="bi bi-person-hearts"></i><span>Doctors</span>
+            </button>
+            <button class="nav-item-link" data-page="departments">
+                <i class="bi bi-building"></i><span>Departments</span>
+            </button>
+
+            <div class="sidebar-section-label" data-roles="ROLE_ADMIN,ROLE_RECEPTIONIST">Finance</div>
+            <button class="nav-item-link" data-page="billing" data-roles="ROLE_ADMIN,ROLE_RECEPTIONIST">
+                <i class="bi bi-receipt"></i><span>Billing</span>
+            </button>
+            <button class="nav-item-link" data-page="payments" data-roles="ROLE_ADMIN,ROLE_RECEPTIONIST">
+                <i class="bi bi-credit-card"></i><span>Payments</span>
+            </button>
+
+            <div class="sidebar-section-label">Analytics &amp; Alerts</div>
+            <button class="nav-item-link" data-page="reports">
+                <i class="bi bi-bar-chart-line"></i><span>Reports</span>
+            </button>
+            <button class="nav-item-link" data-page="notifications">
+                <i class="bi bi-bell"></i><span>Notifications</span>
+                <span class="badge bg-danger ms-auto d-none" id="sidebarNotifBadge">0</span>
+            </button>
+
+            <div class="sidebar-section-label" data-roles="ROLE_ADMIN">Administration</div>
+            <button class="nav-item-link" data-page="users" data-roles="ROLE_ADMIN">
+                <i class="bi bi-person-gear"></i><span>User Management</span>
+            </button>
+            <button class="nav-item-link" data-page="audit-logs" data-roles="ROLE_ADMIN">
+                <i class="bi bi-journal-text"></i><span>Audit Logs</span>
+            </button>
+
+            <div class="sidebar-section-label">Account</div>
+            <button class="nav-item-link" data-page="settings">
+                <i class="bi bi-gear"></i><span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="p-3 border-top border-secondary border-opacity-25">
+            <button class="btn btn-outline-danger btn-sm w-100" id="logoutBtn">
+                <i class="bi bi-box-arrow-left me-1"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-light d-lg-none" id="openSidebarBtn">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <h5 class="mb-0 fw-bold d-none d-sm-block" id="pageTitle">Dashboard</h5>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Global Search -->
+                <div class="global-search-box">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control bg-light border-start-0" id="globalSearchInput" placeholder="Search patients, doctors, appointments...">
+                    </div>
+                    <div id="globalSearchResults" class="global-search-results d-none p-2"></div>
+                </div>
+
+                <!-- Notifications Bell -->
+                <div class="dropdown">
+                    <button class="btn btn-light position-relative rounded-circle p-2" type="button" data-bs-toggle="dropdown" id="topbarNotifBtn">
+                        <i class="bi bi-bell fs-6"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="topbarNotifBadge" style="font-size: 0.65rem;">0</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-0" style="width: 330px;">
+                        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                            <span class="fw-bold small">Recent Notifications</span>
+                            <button class="btn btn-link btn-sm p-0 text-decoration-none" id="topbarMarkAllReadBtn">Mark all read</button>
+                        </div>
+                        <div id="topbarNotifList" style="max-height: 280px; overflow-y: auto;"></div>
+                        <div class="p-2 border-top text-center">
+                            <button class="btn btn-sm btn-link text-decoration-none" onclick="window.App.navigate('notifications')">View all notifications</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Info -->
+                <div class="dropdown">
+                    <button class="btn btn-light d-flex align-items-center gap-2 py-1 px-2 rounded-pill" type="button" data-bs-toggle="dropdown">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.85rem;" id="userAvatar">A</div>
+                        <div class="text-start d-none d-md-block lh-1">
+                            <div class="small fw-bold" id="topbarUserName">User</div>
+                            <div class="text-muted" style="font-size: 0.7rem;" id="topbarUserRole">ROLE</div>
+                        </div>
+                        <i class="bi bi-chevron-down small text-muted"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li><button class="dropdown-item" onclick="window.App.navigate('settings')"><i class="bi bi-person-circle me-2"></i>Profile &amp; Password</button></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item text-danger" id="topbarLogoutBtn"><i class="bi bi-box-arrow-left me-2"></i>Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Container -->
+        <main class="content-area" id="mainContent"></main>
+    </div>
+</div>
+
+<!-- Reusable Generic Modal -->
+<div class="modal fade" id="appModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" id="appModalTitle">Modal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="appModalBody"></div>
+            <div class="modal-footer border-top d-none" id="appModalFooter"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Dialog Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="confirmModalTitle">Confirm Action</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-secondary" id="confirmModalMessage">Are you sure?</div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmModalYesBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Print Container -->
+<div id="printContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/modules/dashboard.js"></script>
+<script src="js/modules/patients.js"></script>
+<script src="js/modules/doctors_departments.js"></script>
+<script src="js/modules/appointments.js"></script>
+<script src="js/modules/clinical.js"></script>
+<script src="js/modules/billing.js"></script>
+<script src="js/modules/admin_reports.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

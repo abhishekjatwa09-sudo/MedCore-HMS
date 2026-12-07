@@ -1,0 +1,31 @@
+# Maven / Java / Spring Boot
+backend/target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# Environment & Secrets
+.env
+*.env
+!backend/.env.example
+
+# Python / FastAPI AI Service
+ai-service/venv/
+ai-service/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDEs & OS Files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Pre-Phase1 Legacy / Backup Artifacts (excluded from repo)
+smart-hospital/
+smart-hospital-backup-pre-phase1/
+smart_hospital_db_backup_pre_phase1.sql

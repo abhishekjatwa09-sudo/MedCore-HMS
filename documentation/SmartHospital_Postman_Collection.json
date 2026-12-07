@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Smart Hospital Management System (DBMS) API",
+    "_postman_id": "a1b2c3d4-smart-hospital-dbms-2026",
+    "description": "Complete Postman Collection for MedCore HMS (Spring Boot + MySQL 8 + FastAPI AI Service)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Auth & Users",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const res = pm.response.json();",
+                "if (res && res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "List All Users (Admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users" }
+        }
+      ]
+    },
+    {
+      "name": "2. Patients, Doctors & Departments",
+      "item": [
+        { "name": "List Patients", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients" } },
+        { "name": "Search Patients", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/search?query=Rohan" } },
+        { "name": "Get Patient Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/1/profile" } },
+        { "name": "List Doctors", "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors" } },
+        { "name": "List Departments", "request": { "method": "GET", "url": "{{baseUrl}}/api/departments" } }
+      ]
+    },
+    {
+      "name": "3. Appointments",
+      "item": [
+        { "name": "List Appointments", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments" } },
+        { "name": "Get Available Slots", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/slots?doctorId=1&date=2026-12-07" } },
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"departmentId\": 1,\n  \"appointmentDate\": \"2026-12-07\",\n  \"appointmentTime\": \"10:00:00\",\n  \"reason\": \"Routine cardiac follow-up\",\n  \"status\": \"CONFIRMED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Medical Records & Prescriptions",
+      "item": [
+        { "name": "List Medical Records", "request": { "method": "GET", "url": "{{baseUrl}}/api/medical-records" } },
+        { "name": "List Prescriptions", "request": { "method": "GET", "url": "{{baseUrl}}/api/prescriptions" } }
+      ]
+    },
+    {
+      "name": "5. Billing & Payments",
+      "item": [
+        { "name": "List Bills", "request": { "method": "GET", "url": "{{baseUrl}}/api/billing" } },
+        { "name": "List Payments", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments" } },
+        {
+          "name": "Record Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"billId\": 3,\n  \"amountPaid\": 500.00,\n  \"paymentMethod\": \"UPI\",\n  \"transactionReference\": \"UPI-DEMO-9012\"\n}"
+            },
+            "url": "{{baseUrl}}/api/payments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Dashboard, Reports, Notifications, Audit & AI",
+      "item": [
+        { "name": "Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/stats" } },
+        { "name": "Dashboard Charts", "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/charts" } },
+        { "name": "Global Search", "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/search?query=Amit" } },
+        { "name": "Revenue Report", "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/revenue" } },
+        { "name": "Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications" } },
+        { "name": "Audit Logs (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/api/audit-logs" } },
+        { "name": "AI Hospital Insights", "request": { "method": "GET", "url": "{{baseUrl}}/api/ai/hospital-insights" } },
+        { "name": "AI Smart Slot Suggestion", "request": { "method": "GET", "url": "{{baseUrl}}/api/ai/suggest-slots?doctorId=1&date=2026-12-07" } }
+      ]
+    }
+  ]
+}
