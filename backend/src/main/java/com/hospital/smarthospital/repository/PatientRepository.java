@@ -15,6 +15,7 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     Optional<Patient> findByPhone(String phone);
     boolean existsByPatientRegNo(String patientRegNo);
     boolean existsByPhone(String phone);
+    boolean existsByPhoneAndIdNot(String phone, Long id);
 
     @Query("SELECT p FROM Patient p WHERE LOWER(p.fullName) LIKE LOWER(CONCAT('%', :query, '%')) " +
            "OR p.phone LIKE CONCAT('%', :query, '%') " +

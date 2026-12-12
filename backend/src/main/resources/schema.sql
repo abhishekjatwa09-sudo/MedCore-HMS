@@ -103,7 +103,7 @@ CREATE TABLE `patients` (
     `date_of_birth` DATE NOT NULL,
     `gender` VARCHAR(20) NOT NULL,
     `blood_group` VARCHAR(10) NULL,
-    `phone` VARCHAR(20) NOT NULL,
+    `phone` VARCHAR(10) NOT NULL,
     `email` VARCHAR(150) NULL,
     `address` VARCHAR(255) NULL,
     `emergency_contact_name` VARCHAR(150) NULL,
@@ -112,7 +112,8 @@ CREATE TABLE `patients` (
     `medical_history` TEXT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX `idx_patient_phone` (`phone`),
+    CONSTRAINT `uk_patients_phone` UNIQUE (`phone`),
+    CONSTRAINT `chk_patients_phone_10_digits` CHECK (`phone` REGEXP '^[0-9]{10}$'),
     INDEX `idx_patient_name` (`full_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

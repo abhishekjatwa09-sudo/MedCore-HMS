@@ -6,7 +6,9 @@ import java.time.LocalDateTime;
 import java.time.Period;
 
 @Entity
-@Table(name = "patients")
+@Table(name = "patients", uniqueConstraints = {
+    @UniqueConstraint(name = "uk_patients_phone", columnNames = "phone")
+})
 public class Patient {
 
     @Id
@@ -28,7 +30,7 @@ public class Patient {
     @Column(name = "blood_group", length = 10)
     private String bloodGroup; // A+, B+, O+, AB+, etc.
 
-    @Column(name = "phone", nullable = false, length = 20)
+    @Column(name = "phone", nullable = false, unique = true, length = 10)
     private String phone;
 
     @Column(name = "email", length = 150)

@@ -70,10 +70,16 @@ const Api = {
             if (!res.ok || body.success === false) {
                 let errMsg = body.message || `Request failed (${res.status})`;
                 if (body.data && typeof body.data === 'object' && !Array.isArray(body.data)) {
-                    const details = Object.entries(body.data).map(([k, v]) => `${k}: ${v}`).join('; ');
-                    if (details) errMsg += ` — ${details}`;
+                    const values = Object.values(body.data);
+                    if (values.length > 0 && !values.includes(errMsg)) {
+                        const details = Object.entries(body.data).map(([k, v]) => `${k}: ${v}`).join('; ');
+                        if (details) errMsg += ` — ${details}`;
+                    }
                 }
-                throw new Error(errMsg);
+                const err = new Error(errMsg);
+                err.status = res.status;
+                err.fieldErrors = body.data;
+                throw err;
             }
 
             return body.data !== undefined ? body.data : body;

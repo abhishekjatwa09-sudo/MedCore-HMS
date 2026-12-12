@@ -3,6 +3,7 @@ package com.hospital.smarthospital.dto.patient;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.LocalDate;
 
@@ -22,7 +23,8 @@ public class PatientRequestDto {
 
     private String bloodGroup; // A+, B+, O+, AB+, etc.
 
-    @NotBlank(message = "Phone number is required")
+    @NotBlank(message = "Mobile number must contain exactly 10 digits.")
+    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must contain exactly 10 digits.")
     private String phone;
 
     private String email;

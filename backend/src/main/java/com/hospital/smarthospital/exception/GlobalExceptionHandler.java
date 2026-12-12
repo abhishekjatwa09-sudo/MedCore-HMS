@@ -1,6 +1,7 @@
 package com.hospital.smarthospital.exception;
 
 import com.hospital.smarthospital.dto.common.ApiResponse;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -26,6 +27,20 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ApiResponse.error(ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+        Throwable cause = ex.getMostSpecificCause();
+        String msg = cause != null && cause.getMessage() != null ? cause.getMessage().toLowerCase() : "";
+
+        if (msg.contains("chk_patients_phone_10_digits") || (msg.contains("check constraint") && msg.contains("phone"))) {
+            return new ResponseEntity<>(ApiResponse.error("Mobile number must contain exactly 10 digits."), HttpStatus.BAD_REQUEST);
+        }
+        if (msg.contains("uk_patients_phone") || (msg.contains("duplicate entry") && msg.contains("phone"))) {
+            return new ResponseEntity<>(ApiResponse.error("This mobile number is already registered."), HttpStatus.CONFLICT);
+        }
+        return new ResponseEntity<>(ApiResponse.error("Database constraint violation: duplicate or invalid record."), HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<ApiResponse<Void>> handleUnauthorized(UnauthorizedException ex) {
         return new ResponseEntity<>(ApiResponse.error(ex.getMessage()), HttpStatus.UNAUTHORIZED);
@@ -47,7 +62,10 @@ public class GlobalExceptionHandler {
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
             errors.put(error.getField(), error.getDefaultMessage());
         }
-        return new ResponseEntity<>(new ApiResponse<>(false, "Validation failed", errors), HttpStatus.BAD_REQUEST);
+        String summaryMessage = errors.size() == 1
+                ? errors.values().iterator().next()
+                : "Validation failed";
+        return new ResponseEntity<>(new ApiResponse<>(false, summaryMessage, errors), HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(Exception.class)

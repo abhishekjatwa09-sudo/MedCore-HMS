@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DBMS Mini Project Report (CS 502) - Smart Hospital Management System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+  }
+  .header-banner {
+    border-bottom: 3px solid #0284c7;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .doc-kicker {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0284c7;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .doc-session {
+    font-size: 10pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h1.project-title {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 6px 0 4px 0;
+  }
+  .sub-note {
+    font-size: 9.5pt;
+    color: #475569;
+    font-style: italic;
+  }
+  h2 {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 6px 0 8px 0;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  pre {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    padding: 8px 10px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 7px 0 10px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .figure-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 12px 0 16px 0;
+    text-align: center;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .figure-box img {
+    max-width: 100%;
+    height: auto;
+    max-height: 430px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  .figure-box.team-photo img {
+    max-height: 390px;
+  }
+  .caption {
+    font-size: 9.2pt;
+    color: #334155;
+    margin-top: 7px;
+  }
+  .caption strong {
+    color: #0f172a;
+  }
+  .callout {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0284c7;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+    margin: 10px 0;
+    border-radius: 4px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="doc-kicker">DBMS MINI PROJECT (CS 502)</div>
+  <div class="doc-session">Session: July–Dec 2026</div>
+  <h1 class="project-title">Project Title: Smart Hospital Management and Patient Medical Records System Using DBMS and AI-Assisted Analytics</h1>
+  <div class="sub-note">Technical Project Report for External / Expert Evaluation</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width: 28%;">Project Information</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Course &amp; Code</strong></td><td>Database Management Systems (DBMS) — <strong>CS 502</strong></td></tr>
+    <tr><td><strong>Student Team</strong></td><td>Abhishek Jatwa (0827CS241007), Aman Sodhiya (0827CS241024), and Ankit Patel (0827CS241029)</td></tr>
+    <tr><td><strong>Platform &amp; Tech Stack</strong></td><td>MySQL 8.0, Java 17, Spring Boot, Spring Data JPA (Hibernate), Spring Security (JWT + BCrypt), HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, Python FastAPI (AI Analytics Service)</td></tr>
+  </tbody>
+</table>
+
+<h2>1. Problem statement and objectives</h2>
+<p>
+  Manual hospital registers and fragmented spreadsheets are difficult to search, frequently duplicate patient demographics, allow conflicting doctor appointment slots, fail to highlight life-threatening drug allergies, and create discrepancies between consultation records, prescriptions, and patient billing balances. This project stores patients, doctors, departments, appointments, medical records, itemized prescriptions, multi-payment invoices, notifications, and audit trails inside a normalized MySQL 8.0 relational database.
+</p>
+<p>
+  <strong>Objectives:</strong> Maintain accurate master records with unique registration codes; schedule and manage doctor appointments while strictly preventing double-booking; restrict medical records and prescriptions to authorized doctors; automate itemized billing and multi-payment balance calculations; provide real-time dashboard charts, filtered reports, and CSV exports; assist staff with non-diagnostic AI record summaries (requiring doctor approval); and demonstrate SQL constraints, joins, aggregation, views, triggers, and ACID transactions.
+</p>
+
+<h2>2. Functional scope and modules</h2>
+<table>
+  <thead>
+    <tr><th style="width: 26%;">Module</th><th>Implemented Functionality &amp; Demonstration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Authentication &amp; User Management</strong></td><td>JWT + BCrypt login/logout, role-based access (Admin, Doctor, Receptionist), admin-controlled user creation, account activation/deactivation, and password change.</td></tr>
+    <tr><td><strong>Patient Management</strong></td><td>Register/edit/search patients with unique registration numbers (<code>PAT-YYYY-XXX</code>), dynamic age calculation from DOB, allergy/history alerts, and 360° patient profile.</td></tr>
+    <tr><td><strong>Doctor &amp; Department Management</strong></td><td>Manage 7+ departments (Cardiology, Neurology, Orthopedics, Dermatology, Pediatrics, General Medicine, Gynecology), assign doctors, fees, and weekly slot schedules.</td></tr>
+    <tr><td><strong>Appointment Engine</strong></td><td>Department-doctor cascade booking, dynamic slot generation, conflict prevention (<code>PENDING</code>, <code>CONFIRMED</code>, <code>COMPLETED</code>, <code>CANCELLED</code>), rescheduling, and AI slot suggestions.</td></tr>
+    <tr><td><strong>Medical Records &amp; Prescriptions</strong></td><td>Doctor-only clinical visit records (symptoms, diagnosis, treatment, follow-up), multi-item prescriptions, and formatted printable Rx slips.</td></tr>
+    <tr><td><strong>Billing &amp; Payment Ledger</strong></td><td>Itemized bills (consultation, procedure, medicine, other, discount, tax), auto total &amp; remaining balance calculation, multiple partial payments per bill, and printable invoices.</td></tr>
+    <tr><td><strong>Analytics, Reports, AI &amp; Audit</strong></td><td>10 live MySQL KPI cards, 6 Chart.js charts, global search, CSV reports, DB-backed notifications, immutable audit logs, and FastAPI AI record/history summarization with doctor review.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Business rules and assumptions</h2>
+<p>
+  Each department employs one or more doctors, while every doctor belongs to one primary department. A patient receives a unique registration number and may book multiple historical appointments, but a doctor can hold at most one non-cancelled appointment at any given date and time. Only authorized doctors (or admins) can author medical records, create prescriptions, or approve/reject AI-generated clinical summaries (<code>PENDING_REVIEW</code> &rarr; <code>APPROVED</code>/<code>REJECTED</code>). AI features never diagnose patients or prescribe medication. Every bill is linked to one patient and supports multiple partial payments until <code>remaining_balance</code> reaches zero, transitioning status automatically across <code>PENDING</code>, <code>PARTIALLY_PAID</code>, and <code>PAID</code>.
+</p>
+<div class="callout">
+  <strong>Academic Verification Note:</strong> All database scripts, Spring Boot REST APIs, and UI screenshots included in Section 15 represent actual outputs from the working MedCore HMS application running on MySQL 8.0 and localhost:8080 with synthetic demonstration data.
+</div>
+
+<h2>4. ER diagram and cardinality</h2>
+<div class="figure-box">
+  <img src="images/fig1_er_diagram.png" alt="Logical ER Diagram - Smart Hospital Management System">
+  <div class="caption"><strong>Figure 1.</strong> Logical ER representation of core clinical and billing entities (underlined attributes = primary keys; 1 : N = one-to-many; 1 : 1 = one-to-one).</div>
+</div>
+
+<p><strong>Table 1. Relationship and cardinality</strong></p>
+<table>
+  <thead>
+    <tr><th style="width: 30%;">Relationship</th><th style="width: 14%;">Cardinality</th><th>Interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>DEPARTMENT &rarr; DOCTOR</td><td>1 : N</td><td>One hospital department employs one or more specialist doctors.</td></tr>
+    <tr><td>PATIENT &rarr; APPOINTMENT</td><td>1 : N</td><td>One registered patient can book multiple consultation visits over time.</td></tr>
+    <tr><td>DOCTOR &rarr; APPOINTMENT</td><td>1 : N</td><td>One doctor attends many scheduled appointments (at distinct time slots).</td></tr>
+    <tr><td>APPOINTMENT &rarr; MEDICAL_RECORD</td><td>1 : 1</td><td>Each completed consultation visit produces at most one clinical medical record.</td></tr>
+    <tr><td>PRESCRIPTION &rarr; PRESCRIPTION_ITEMS</td><td>1 : N</td><td>One prescription header contains one or more prescribed medicine rows.</td></tr>
+    <tr><td>BILL &rarr; PAYMENT</td><td>1 : N</td><td>One patient invoice can be settled through multiple partial or full payment receipts.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. ER-to-relational conversion</h2>
+<p>
+  Every strong entity converts into a relational table with a surrogate auto-increment primary key (<code>id</code>) and business-unique identifiers. For each 1:N relationship, the primary key of the “1” side is placed as a foreign key in the “N” table. Repeating attributes such as medicines per prescription, line items per invoice, and weekly schedule windows are decomposed into child tables (<code>prescription_items</code>, <code>bill_items</code>, <code>doctor_availability</code>). The full schema contains 16 normalized tables.
+</p>
+<p><strong>Table 2. Tables &amp; Keys (16 Normalized Tables)</strong></p>
+<table>
+  <thead>
+    <tr><th>Entity / Table</th><th>Primary Key</th><th>Foreign Keys</th><th>Important Constraints</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>roles</td><td>id</td><td>&mdash;</td><td>name UNIQUE, NOT NULL</td></tr>
+    <tr><td>users</td><td>id</td><td>role_id &rarr; roles</td><td>username UNIQUE, email UNIQUE, active DEFAULT TRUE</td></tr>
+    <tr><td>departments</td><td>id</td><td>&mdash;</td><td>name UNIQUE, code UNIQUE</td></tr>
+    <tr><td>doctors</td><td>id</td><td>user_id &rarr; users; department_id &rarr; departments</td><td>doctor_code UNIQUE, email UNIQUE, consultation_fee &ge; 0</td></tr>
+    <tr><td>patients</td><td>id</td><td>&mdash;</td><td>patient_reg_no UNIQUE, idx_patient_phone, idx_patient_name</td></tr>
+    <tr><td>doctor_availability</td><td>id</td><td>doctor_id &rarr; doctors (CASCADE)</td><td>day_of_week, start_time, end_time, slot_duration_minutes</td></tr>
+    <tr><td>appointments</td><td>id</td><td>patient_id, doctor_id, department_id, created_by_user_id</td><td>appointment_number UNIQUE, UNIQUE(doctor_id, appointment_date, appointment_time)</td></tr>
+    <tr><td>medical_records</td><td>id</td><td>patient_id, doctor_id, appointment_id (UNIQUE)</td><td>record_number UNIQUE, idx_record_visit_date</td></tr>
+    <tr><td>prescriptions</td><td>id</td><td>patient_id, doctor_id, appointment_id</td><td>prescription_number UNIQUE, idx_prescription_date</td></tr>
+    <tr><td>prescription_items</td><td>id</td><td>prescription_id &rarr; prescriptions (CASCADE)</td><td>medicine_name, dosage, frequency, duration NOT NULL</td></tr>
+    <tr><td>bills</td><td>id</td><td>patient_id, appointment_id</td><td>bill_number UNIQUE, idx_bills_status, idx_bills_date</td></tr>
+    <tr><td>bill_items</td><td>id</td><td>bill_id &rarr; bills (CASCADE)</td><td>item_type, quantity, unit_price, total_price NOT NULL</td></tr>
+    <tr><td>payments</td><td>id</td><td>bill_id &rarr; bills; received_by_user_id &rarr; users</td><td>receipt_number UNIQUE, amount_paid NOT NULL</td></tr>
+    <tr><td>notifications</td><td>id</td><td>user_id &rarr; users; patient_id &rarr; patients</td><td>type, title, message NOT NULL, is_read DEFAULT FALSE</td></tr>
+    <tr><td>audit_logs</td><td>id</td><td>user_id &rarr; users (SET NULL)</td><td>action, module, timestamp INDEXED</td></tr>
+    <tr><td>ai_summaries</td><td>id</td><td>patient_id, medical_record_id, reviewed_by_doctor_id</td><td>summary_type NOT NULL, status DEFAULT 'PENDING_REVIEW'</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Normalization rationale</h2>
+<p>
+  The database design achieves <strong>Third Normal Form (3NF)</strong>:
+  (1) <strong>1NF:</strong> All columns store atomic values; multi-valued medicines, invoice items, and doctor time windows are extracted into separate child tables (<code>prescription_items</code>, <code>bill_items</code>, <code>doctor_availability</code>).
+  (2) <strong>2NF:</strong> Every table uses a single-column primary key (<code>id</code>), eliminating partial functional dependencies on composite keys.
+  (3) <strong>3NF:</strong> Transitive dependencies are removed — department details reside exclusively in <code>departments</code> rather than repeating inside <code>doctors</code> or <code>appointments</code>, role metadata resides in <code>roles</code>, and payment history resides in <code>payments</code> referencing <code>bills</code>.
+</p>
+
+<h2>7. Relational schema and implementation (MySQL 8.0)</h2>
+<pre>CREATE DATABASE IF NOT EXISTS smart_hospital_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE smart_hospital_db;
+
+CREATE TABLE departments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  code VARCHAR(20) NOT NULL UNIQUE,
+  description TEXT NULL,
+  head_doctor_name VARCHAR(150) NULL,
+  location VARCHAR(100) NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB;
+
+CREATE TABLE doctors (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NULL UNIQUE,
+  doctor_code VARCHAR(50) NOT NULL UNIQUE,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  phone VARCHAR(20) NOT NULL,
+  department_id BIGINT NOT NULL,
+  specialization VARCHAR(150) NOT NULL,
+  qualification VARCHAR(150) NOT NULL,
+  experience_years INT NOT NULL DEFAULT 0,
+  consultation_fee DECIMAL(10,2) NOT NULL DEFAULT 500.00,
+  CONSTRAINT fk_doctors_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE patients (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  patient_reg_no VARCHAR(50) NOT NULL UNIQUE,
+  full_name VARCHAR(150) NOT NULL,
+  date_of_birth DATE NOT NULL,
+  gender VARCHAR(20) NOT NULL,
+  blood_group VARCHAR(10) NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(150) NULL,
+  allergies TEXT NULL,
+  medical_history TEXT NULL,
+  INDEX idx_patient_phone (phone),
+  INDEX idx_patient_name (full_name)
+) ENGINE=InnoDB;
+
+CREATE TABLE appointments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  appointment_number VARCHAR(50) NOT NULL UNIQUE,
+  patient_id BIGINT NOT NULL,
+  doctor_id BIGINT NOT NULL,
+  department_id BIGINT NOT NULL,
+  appointment_date DATE NOT NULL,
+  appointment_time TIME NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+  reason VARCHAR(500) NULL,
+  CONSTRAINT fk_appt_patient FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_appt_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_appt_dept FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT,
+  UNIQUE KEY uk_doctor_datetime (doctor_id, appointment_date, appointment_time),
+  INDEX idx_appointment_date (appointment_date),
+  INDEX idx_appointment_status (status)
+) ENGINE=InnoDB;
+
+CREATE TABLE bills (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  bill_number VARCHAR(50) NOT NULL UNIQUE,
+  patient_id BIGINT NOT NULL,
+  appointment_id BIGINT NULL,
+  bill_date DATE NOT NULL,
+  consultation_charges DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  procedure_charges DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  medicine_charges DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  other_charges DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  tax_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  paid_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  remaining_balance DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  payment_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+  CONSTRAINT fk_bills_patient FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_bills_appt FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE payments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  receipt_number VARCHAR(50) NOT NULL UNIQUE,
+  bill_id BIGINT NOT NULL,
+  amount_paid DECIMAL(10,2) NOT NULL,
+  payment_method VARCHAR(50) NOT NULL,
+  transaction_reference VARCHAR(100) NULL,
+  payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_payments_bill FOREIGN KEY (bill_id) REFERENCES bills(id) ON DELETE CASCADE
+) ENGINE=InnoDB;</pre>
+
+<h2>8. Test data for live demonstration</h2>
+<pre>INSERT INTO departments (id, name, code, head_doctor_name, location)
+VALUES (1, 'Cardiology', 'CARD', 'Dr. Amit Sharma', 'Block A, 2nd Floor');
+
+INSERT INTO doctors (id, doctor_code, full_name, email, phone, department_id, specialization, qualification, experience_years, consultation_fee)
+VALUES (1, 'DOC-1001', 'Dr. Amit Sharma', 'amit.sharma@smarthospital.org', '9876500001', 1, 'Cardiology', 'MBBS, MD, DM (Cardiology)', 14, 800.00);
+
+INSERT INTO patients (id, patient_reg_no, full_name, date_of_birth, gender, blood_group, phone, allergies)
+VALUES (1, 'PAT-2026-001', 'Rohan Kulkarni', '1985-04-12', 'MALE', 'B+', '9822011223', 'Penicillin');</pre>
+<p>
+  <strong>Integrity checks to show the evaluator:</strong> Duplicate <code>patient_reg_no</code> or <code>bill_number</code> fails via <code>UNIQUE</code> constraints; booking a second appointment for <code>doctor_id = 1</code> on the same date and time fails via <code>uk_doctor_datetime</code>; inserting an appointment referencing a non-existent <code>patient_id</code> fails via foreign key referential integrity; deleting a patient with existing appointments or bills is blocked by <code>ON DELETE RESTRICT</code>. Server-side validation and parameterized JPQL/JPA queries prevent SQL injection.
+</p>
+
+<h2>9. CRUD implementation and transaction workflow</h2>
+<table>
+  <thead>
+    <tr><th style="width: 14%;">Operation</th><th>SQL Demonstration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Create</strong></td><td><code>INSERT INTO patients (patient_reg_no, full_name, date_of_birth, gender, phone) VALUES ('PAT-2026-007', 'Sneha Verma', '1998-03-14', 'FEMALE', '9898112233');</code></td></tr>
+    <tr><td><strong>Read</strong></td><td><code>SELECT id, patient_reg_no, full_name, blood_group, phone FROM patients WHERE full_name LIKE '%Rohan%';</code></td></tr>
+    <tr><td><strong>Update</strong></td><td><code>UPDATE patients SET allergies = 'Penicillin, Latex' WHERE patient_reg_no = 'PAT-2026-001';</code></td></tr>
+    <tr><td><strong>Delete</strong></td><td><code>DELETE FROM patients WHERE patient_reg_no = 'PAT-2026-007'; -- permitted only if no dependent appointments/bills exist</code></td></tr>
+  </tbody>
+</table>
+
+<h2>10. Book an appointment safely (transaction workflow)</h2>
+<p>
+  To prevent race conditions and double-booking when two receptionists schedule the same doctor simultaneously, the transaction locks the doctor record via <code>FOR UPDATE</code>, checks for any active (non-cancelled) booking at that slot, and commits only when the slot is free.
+</p>
+<pre>START TRANSACTION;
+SELECT id FROM doctors WHERE id = 1 AND active = TRUE FOR UPDATE;
+
+INSERT INTO appointments (appointment_number, patient_id, doctor_id, department_id, appointment_date, appointment_time, status, reason)
+SELECT 'APT-2026-007', 1, 1, 1, '2026-12-15', '10:00:00', 'CONFIRMED', 'Cardiac ECG review'
+WHERE EXISTS (SELECT 1 FROM patients WHERE id = 1)
+  AND NOT EXISTS (
+      SELECT 1 FROM appointments
+      WHERE doctor_id = 1 AND appointment_date = '2026-12-15'
+        AND appointment_time = '10:00:00' AND status &lt;&gt; 'CANCELLED'
+  );
+-- Application commits only if exactly 1 row was inserted; otherwise ROLLBACK.
+COMMIT;</pre>
+
+<h2>11. Record payment, update bill status, and read active schedule</h2>
+<pre>START TRANSACTION;
+INSERT INTO payments (receipt_number, bill_id, amount_paid, payment_method, transaction_reference)
+VALUES ('REC-2026-004', 3, 500.00, 'UPI', 'UPI-REF-883421');
+
+UPDATE bills
+SET paid_amount = paid_amount + 500.00,
+    remaining_balance = GREATEST(total_amount - (paid_amount + 500.00), 0.00),
+    payment_status = CASE WHEN (paid_amount + 500.00) &gt;= total_amount THEN 'PAID' ELSE 'PARTIALLY_PAID' END
+WHERE id = 3 AND remaining_balance &gt;= 500.00;
+COMMIT;
+
+SELECT a.appointment_number, p.full_name AS patient, d.full_name AS doctor, dept.name AS department, a.appointment_date, a.appointment_time, a.status
+FROM appointments a
+JOIN patients p ON p.id = a.patient_id
+JOIN doctors d ON d.id = a.doctor_id
+JOIN departments dept ON dept.id = a.department_id
+WHERE a.status IN ('PENDING', 'CONFIRMED')
+ORDER BY a.appointment_date, a.appointment_time;</pre>
+<p>
+  <strong>Key Application Functions Demonstrated:</strong> <code>createPatient()</code>, <code>getPatientProfile()</code>, <code>bookAppointment()</code>, <code>getAvailableSlots()</code>, <code>createMedicalRecord()</code>, <code>createPrescription()</code>, <code>generateBill()</code>, <code>recordPayment()</code>, <code>summarizeMedicalRecord()</code>, and <code>getDashboardStats()</code>. Flow: UI Form Input &rarr; Bean Validation (<code>@Valid</code>) &rarr; Service <code>@Transactional</code> &rarr; JPA/SQL &rarr; JSON Response / Error Toast.
+</p>
+
+<h2>12. Reporting: SQL queries and expected output</h2>
+<p><strong>Report A — Department workload and collected revenue (JOIN + GROUP BY):</strong></p>
+<pre>SELECT dept.name AS department_name,
+       COUNT(DISTINCT doc.id) AS total_doctors,
+       COUNT(DISTINCT a.id) AS total_appointments,
+       SUM(CASE WHEN a.status = 'COMPLETED' THEN 1 ELSE 0 END) AS completed_visits,
+       COALESCE(SUM(b.paid_amount), 0.00) AS collected_revenue
+FROM departments dept
+LEFT JOIN doctors doc ON doc.department_id = dept.id
+LEFT JOIN appointments a ON a.department_id = dept.id
+LEFT JOIN bills b ON b.appointment_id = a.id
+GROUP BY dept.id, dept.name
+ORDER BY total_appointments DESC;</pre>
+
+<p><strong>Report B — Pending and partially paid invoice register (JOIN + status filtering):</strong></p>
+<pre>SELECT b.bill_number, p.patient_reg_no, p.full_name, b.bill_date, b.total_amount, b.paid_amount, b.remaining_balance, b.payment_status
+FROM bills b
+JOIN patients p ON p.id = b.patient_id
+WHERE b.payment_status IN ('PENDING', 'PARTIALLY_PAID')
+ORDER BY b.bill_date DESC;</pre>
+
+<p><strong>Report C — Chronological patient clinical history (parameterized query):</strong></p>
+<pre>SELECT mr.record_number, mr.visit_date, d.full_name AS doctor_name, mr.symptoms, mr.diagnosis, mr.follow_up_recommendations
+FROM medical_records mr
+JOIN doctors d ON d.id = mr.doctor_id
+WHERE mr.patient_id = ?
+ORDER BY mr.visit_date DESC;</pre>
+
+<h2>13. Verification / testing checklist</h2>
+<table>
+  <thead>
+    <tr><th style="width: 34%;">Test Case</th><th>Expected &amp; Verified Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Book an available doctor slot</td><td>One appointment row inserted; selected slot becomes disabled for that date.</td></tr>
+    <tr><td>Attempt conflicting double-booking</td><td>Rejected by <code>AppointmentServiceImpl</code> and MySQL <code>uk_doctor_datetime</code> (JUnit verified).</td></tr>
+    <tr><td>Calculate bill subtotal, tax, discount</td><td>Subtotal, net total, and <code>PENDING</code> status computed accurately (JUnit verified).</td></tr>
+    <tr><td>Multiple partial payments on one bill</td><td>Balance updates sequentially; status transitions <code>PARTIALLY_PAID</code> &rarr; <code>PAID</code> (JUnit verified).</td></tr>
+    <tr><td>Register duplicate patient phone</td><td>Rejected cleanly with HTTP 400 validation error (JUnit verified).</td></tr>
+    <tr><td>Role-based access &amp; AI doctor review</td><td>Prescriptions/medical records restricted to doctors/admins; AI summaries require doctor approval.</td></tr>
+  </tbody>
+</table>
+
+<h2>14. Expert evaluation: five-minute demonstration</h2>
+<p>
+  Present the ER diagram and 1:N / 1:1 cardinalities (1 min); demonstrate 16-table keys, constraints, and synthetic seed rows in MySQL (1 min); execute live patient registration, safe slot booking with conflict rejection, clinical record + AI summary approval, and partial-to-full bill payment (2 min); generate department/pending-payment CSV reports and answer viva questions on 3NF and referential integrity (1 min).
+</p>
+<p>
+  <strong>Submission Evidence:</strong> Local Git repository initialized on branch <code>main</code> with full Java Spring Boot backend, responsive Bootstrap/Chart.js frontend, Python FastAPI AI service, MySQL 8.0 SQL scripts, Postman collection, and verified JUnit 5 test suite (<code>HospitalCoreUnitTests</code>: 4/4 passed).
+</p>
+
+<div class="page-break"></div>
+
+<h2>15. Project implementation evidence</h2>
+<p>The figures below show actual screenshots captured from the live MedCore Smart Hospital application running on <code>http://localhost:8080</code> with MySQL 8.0.</p>
+
+<div class="figure-box">
+  <img src="images/fig2_login.jpg" alt="MedCore HMS Secure Login Screen">
+  <div class="caption"><strong>Figure 2 — Secure Authentication &amp; Role-Based Login:</strong> JWT + BCrypt sign-in page on <code>localhost:8080</code> with quick role access for Admin, Doctor, and Receptionist.</div>
+</div>
+
+<div class="figure-box">
+  <img src="images/fig3_medical_records.png" alt="Medical Records Module">
+  <div class="caption"><strong>Figure 3 — Medical Records &amp; AI Summarization Module:</strong> Clinical records list (<code>MED-2026-001</code> to <code>003</code>) showing search, edit, and <em>View / AI</em> workflow.</div>
+</div>
+
+<div class="figure-box">
+  <img src="images/fig5_appointments.jpg" alt="Appointments Scheduling Module">
+  <div class="caption"><strong>Figure 4 — Appointment Scheduling &amp; Filtering Workflow:</strong> Multi-filter appointment table displaying status badges (<code>COMPLETED</code>, <code>CONFIRMED</code>, <code>CANCELLED</code>) and quick clinical/billing actions.</div>
+</div>
+
+<div class="figure-box">
+  <img src="images/fig4_billing.png" alt="Billing and Invoices Module">
+  <div class="caption"><strong>Figure 5 — Billing, Invoices &amp; Partial Payment Tracking:</strong> Live invoice ledger showing automated totals, paid amounts, remaining balance (<code>Rs. 500.00</code> on <code>INV-2026-003</code>), and print/pay controls.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>16. Project team photograph and details</h2>
+<div class="figure-box team-photo">
+  <img src="images/fig6_team_photo.jpg" alt="Project Team Photograph">
+  <div class="caption"><strong>Figure 6 — Group Photograph:</strong> Project team members — Abhishek Jatwa, Aman Sodhiya, and Ankit Patel.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width: 28%;">Enrollment No.</th><th style="width: 44%;">Student Name</th><th style="width: 28%;">Signature</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0827CS241007</td><td>Abhishek Jatwa</td><td style="height: 34px;"></td></tr>
+    <tr><td>0827CS241024</td><td>Aman Sodhiya</td><td style="height: 34px;"></td></tr>
+    <tr><td>0827CS241029</td><td>Ankit Patel</td><td style="height: 34px;"></td></tr>
+  </tbody>
+</table>
+
+<h2>PO / PSO Mapping — Smart Hospital Management System (CS 502)</h2>
+<table>
+  <thead>
+    <tr><th style="width: 60%;">Activity / Module</th><th>PO / PSO Addressed</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Requirement Analysis and Problem Identification</td><td>PO1, PO2, PSO2</td></tr>
+    <tr><td>ER Diagram and Database Design (16 Tables)</td><td>PO1, PO2, PO3, PSO3</td></tr>
+    <tr><td>ER-to-Relational Schema Conversion &amp; 3NF Normalization</td><td>PO1, PO2, PO3, PSO3</td></tr>
+    <tr><td>MySQL 8.0 Tables, Keys, Indexes and Constraints</td><td>PO1, PO3, PO5, PSO1, PSO3</td></tr>
+    <tr><td>Patient, Doctor and Department Management</td><td>PO3, PO5, PSO2</td></tr>
+    <tr><td>CRUD Operations with Spring Data JPA &amp; RBAC Security</td><td>PO1, PO3, PO5, PSO1</td></tr>
+    <tr><td>Safe Appointment Booking &amp; Multi-Payment Transactions</td><td>PO2, PO3, PO5, PSO3</td></tr>
+    <tr><td>Analytics Dashboard, CSV Reports and AI-Assisted Summaries</td><td>PO2, PO4, PO5, PSO2</td></tr>
+    <tr><td>JUnit Testing, Integrity Checks and Validation</td><td>PO2, PO4, PSO3</td></tr>
+    <tr><td>Team Collaboration, Git Management and Documentation</td><td>PO8, PO9, PSO2</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

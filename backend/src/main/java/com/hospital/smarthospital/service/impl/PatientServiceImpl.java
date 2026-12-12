@@ -75,8 +75,11 @@ public class PatientServiceImpl implements PatientService {
     @Override
     @Transactional
     public PatientResponseDto createPatient(PatientRequestDto dto, String username, String clientIp) {
-        if (patientRepository.existsByPhone(dto.getPhone())) {
-            throw new BadRequestException("A patient with phone number '" + dto.getPhone() + "' is already registered");
+        String phone = dto.getPhone();
+        validateMobileNumber(phone);
+
+        if (patientRepository.existsByPhone(phone)) {
+            throw new BadRequestException("This mobile number is already registered.");
         }
 
         String regNo = dto.getPatientRegNo();
@@ -94,7 +97,7 @@ public class PatientServiceImpl implements PatientService {
         patient.setDateOfBirth(dto.getDateOfBirth());
         patient.setGender(dto.getGender().toUpperCase());
         patient.setBloodGroup(dto.getBloodGroup());
-        patient.setPhone(dto.getPhone());
+        patient.setPhone(phone);
         patient.setEmail(dto.getEmail());
         patient.setAddress(dto.getAddress());
         patient.setEmergencyContactName(dto.getEmergencyContactName());
@@ -102,7 +105,7 @@ public class PatientServiceImpl implements PatientService {
         patient.setAllergies(dto.getAllergies());
         patient.setMedicalHistory(dto.getMedicalHistory());
 
-        Patient saved = patientRepository.save(patient);
+        Patient saved = patientRepository.saveAndFlush(patient);
 
         auditLogService.logAction(
                 null,
@@ -124,11 +127,18 @@ public class PatientServiceImpl implements PatientService {
         Patient patient = patientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id: " + id));
 
+        String phone = dto.getPhone();
+        validateMobileNumber(phone);
+
+        if (patientRepository.existsByPhoneAndIdNot(phone, id)) {
+            throw new BadRequestException("This mobile number is already registered.");
+        }
+
         patient.setFullName(dto.getFullName());
         patient.setDateOfBirth(dto.getDateOfBirth());
         patient.setGender(dto.getGender().toUpperCase());
         patient.setBloodGroup(dto.getBloodGroup());
-        patient.setPhone(dto.getPhone());
+        patient.setPhone(phone);
         patient.setEmail(dto.getEmail());
         patient.setAddress(dto.getAddress());
         patient.setEmergencyContactName(dto.getEmergencyContactName());
@@ -136,7 +146,7 @@ public class PatientServiceImpl implements PatientService {
         patient.setAllergies(dto.getAllergies());
         patient.setMedicalHistory(dto.getMedicalHistory());
 
-        Patient updated = patientRepository.save(patient);
+        Patient updated = patientRepository.saveAndFlush(patient);
 
         auditLogService.logAction(
                 null,
@@ -213,6 +223,12 @@ public class PatientServiceImpl implements PatientService {
         profile.setBills(bills);
 
         return profile;
+    }
+
+    private void validateMobileNumber(String phone) {
+        if (phone == null || !phone.matches("^[0-9]{10}$")) {
+            throw new BadRequestException("Mobile number must contain exactly 10 digits.");
+        }
     }
 
     private PatientResponseDto mapToDto(Patient patient) {

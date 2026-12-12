@@ -3,6 +3,7 @@ package com.hospital.smarthospital.dto.doctor;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.PositiveOrZero;
 
 import java.math.BigDecimal;
@@ -18,7 +19,8 @@ public class DoctorRequestDto {
     @Email(message = "Email must be valid")
     private String email;
 
-    @NotBlank(message = "Phone number is required")
+    @NotBlank(message = "Mobile number must contain exactly 10 digits.")
+    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must contain exactly 10 digits.")
     private String phone;
 
     @NotNull(message = "Department ID is required")

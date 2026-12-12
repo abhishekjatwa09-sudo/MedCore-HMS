@@ -151,7 +151,8 @@ window.DoctorsDeptModule = (() => {
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-semibold">Phone *</label>
-                        <input type="text" class="form-control" id="docPhone" value="${UI.escapeHtml(doc?.phone || '')}" required>
+                        <input type="tel" inputmode="numeric" class="form-control" id="docPhone" placeholder="10-digit mobile (0-9)" value="${UI.escapeHtml(doc?.phone || '')}" required>
+                        <div class="invalid-feedback">Mobile number must contain exactly 10 digits.</div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-semibold">Specialization *</label>
@@ -188,12 +189,22 @@ window.DoctorsDeptModule = (() => {
         UI.openModal(doc ? 'Edit Doctor Profile' : 'Add New Doctor', bodyHtml);
         document.getElementById('doctorForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const docPhoneInput = document.getElementById('docPhone');
+            const docPhoneVal = docPhoneInput.value.trim();
+            if (!/^[0-9]{10}$/.test(docPhoneVal)) {
+                docPhoneInput.classList.add('is-invalid');
+                docPhoneInput.focus();
+                UI.toast('Mobile number must contain exactly 10 digits.', 'danger');
+                return;
+            }
+            docPhoneInput.classList.remove('is-invalid');
+
             const payload = {
                 doctorCode: doc?.doctorCode || null,
                 fullName: document.getElementById('docName').value.trim(),
                 departmentId: Number(document.getElementById('docDept').value),
                 email: document.getElementById('docEmail').value.trim(),
-                phone: document.getElementById('docPhone').value.trim(),
+                phone: docPhoneVal,
                 specialization: document.getElementById('docSpec').value.trim(),
                 qualification: document.getElementById('docQual').value.trim(),
                 experienceYears: Number(document.getElementById('docExp').value),

@@ -128,15 +128,18 @@ window.PatientsModule = (() => {
                 </button>
             </div>
 
-            <form id="patientForm" class="card-saas p-4">
+            <form id="patientForm" class="card-saas p-4" novalidate>
+                <div class="alert alert-danger d-none py-2 small" id="patientFormAlert"></div>
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label small fw-semibold">Full Name *</label>
                         <input type="text" class="form-control" id="patFullName" value="${UI.escapeHtml(patient?.fullName || '')}" required>
+                        <div class="invalid-feedback">Patient full name is required.</div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold">Date of Birth *</label>
                         <input type="date" class="form-control" id="patDob" value="${patient?.dateOfBirth || ''}" max="${new Date().toISOString().split('T')[0]}" required>
+                        <div class="invalid-feedback">Date of birth is required.</div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold">Calculated Age</label>
@@ -161,8 +164,9 @@ window.PatientsModule = (() => {
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label small fw-semibold">Phone Number *</label>
-                        <input type="text" class="form-control" id="patPhone" value="${UI.escapeHtml(patient?.phone || '')}" required>
+                        <label class="form-label small fw-semibold">Mobile Number *</label>
+                        <input type="tel" inputmode="numeric" class="form-control" id="patPhone" placeholder="10-digit mobile (0-9)" value="${UI.escapeHtml(patient?.phone || '')}" required>
+                        <div class="invalid-feedback" id="patPhoneError">Mobile number must contain exactly 10 digits.</div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold">Email Address</label>
@@ -210,15 +214,67 @@ window.PatientsModule = (() => {
             }
         });
 
+        const phoneRegex = /^[0-9]{10}$/;
+        const phoneInput = document.getElementById('patPhone');
+        const phoneErrorEl = document.getElementById('patPhoneError');
+        const fullNameInput = document.getElementById('patFullName');
+        const dobInput = document.getElementById('patDob');
+        const formAlert = document.getElementById('patientFormAlert');
+
+        const validatePhoneField = () => {
+            const val = phoneInput.value.trim();
+            if (!phoneRegex.test(val)) {
+                phoneInput.classList.add('is-invalid');
+                phoneErrorEl.textContent = 'Mobile number must contain exactly 10 digits.';
+                return false;
+            }
+            phoneInput.classList.remove('is-invalid');
+            return true;
+        };
+
+        phoneInput.addEventListener('input', () => {
+            if (phoneInput.classList.contains('is-invalid') || phoneInput.value.trim().length > 0) {
+                validatePhoneField();
+            }
+            formAlert.classList.add('d-none');
+        });
+
         document.getElementById('patientForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            formAlert.classList.add('d-none');
+
+            let valid = true;
+            if (!fullNameInput.value.trim()) {
+                fullNameInput.classList.add('is-invalid');
+                valid = false;
+            } else {
+                fullNameInput.classList.remove('is-invalid');
+            }
+            if (!dobInput.value) {
+                dobInput.classList.add('is-invalid');
+                valid = false;
+            } else {
+                dobInput.classList.remove('is-invalid');
+            }
+            if (!validatePhoneField()) {
+                valid = false;
+            }
+            if (!valid) {
+                if (phoneInput.classList.contains('is-invalid')) {
+                    formAlert.textContent = 'Mobile number must contain exactly 10 digits.';
+                    formAlert.classList.remove('d-none');
+                    phoneInput.focus();
+                }
+                return;
+            }
+
             const payload = {
                 patientRegNo: patient?.patientRegNo || null,
-                fullName: document.getElementById('patFullName').value.trim(),
-                dateOfBirth: document.getElementById('patDob').value,
+                fullName: fullNameInput.value.trim(),
+                dateOfBirth: dobInput.value,
                 gender: document.getElementById('patGender').value,
                 bloodGroup: document.getElementById('patBloodGroup').value,
-                phone: document.getElementById('patPhone').value.trim(),
+                phone: phoneInput.value.trim(),
                 email: document.getElementById('patEmail').value.trim(),
                 address: document.getElementById('patAddress').value.trim(),
                 emergencyContactName: document.getElementById('patEmergName').value.trim(),
@@ -238,7 +294,15 @@ window.PatientsModule = (() => {
                 }
                 openProfile(saved.id);
             } catch (err) {
-                UI.toast(err.message, 'danger');
+                const msg = (err.fieldErrors && err.fieldErrors.phone) ? err.fieldErrors.phone : err.message;
+                if (msg.toLowerCase().includes('mobile number')) {
+                    phoneInput.classList.add('is-invalid');
+                    phoneErrorEl.textContent = msg;
+                    phoneInput.focus();
+                }
+                formAlert.textContent = msg;
+                formAlert.classList.remove('d-none');
+                UI.toast(msg, 'danger');
             }
         });
     }
